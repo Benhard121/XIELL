@@ -1,5 +1,5 @@
 // Audio toggle
-function setupAudio(audioId, btnId) {
+function setupAudio(audioId, btnId, autoPlay = false) {
     const bgMusic = document.getElementById(audioId);
     const btn = document.getElementById(btnId);
     if (!bgMusic || !btn) return;
@@ -20,10 +20,17 @@ function setupAudio(audioId, btnId) {
     }
 
     btn.addEventListener('click', toggleAudio);
+
+    if (autoPlay) {
+        isMuted = false;
+        bgMusic.play().catch(() => {});
+        btn.classList.remove('muted');
+        btn.querySelector('.audio-icon').textContent = '🔊';
+    }
 }
 
 setupAudio('bg-music', 'audio-toggle');
-setupAudio('bg-music-2', 'audio-toggle-2');
+setupAudio('bg-music-2', 'audio-toggle-2', true);
 
 // Particle system
 function createParticles(containerId, count = 60) {
