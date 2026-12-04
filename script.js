@@ -73,29 +73,44 @@ if (enterText) {
 
 // Music player controls (only on page 2)
 const pauseBtn = document.querySelector('.pause-btn');
-if (pauseBtn) {
+const bgMusic2 = document.getElementById('bg-music-2');
+const timeCurrent = document.getElementById('time-current');
+const timeTotal = document.getElementById('time-total');
+const progressFill = document.querySelector('.progress-fill');
+
+function formatTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+if (bgMusic2 && timeTotal) {
+    bgMusic2.addEventListener('loadedmetadata', () => {
+        timeTotal.textContent = formatTime(bgMusic2.duration);
+    });
+}
+
+if (bgMusic2 && timeCurrent && progressFill) {
+    bgMusic2.addEventListener('timeupdate', () => {
+        timeCurrent.textContent = formatTime(bgMusic2.currentTime);
+        const pct = bgMusic2.duration > 0 ? (bgMusic2.currentTime / bgMusic2.duration) * 100 : 0;
+        progressFill.style.width = Math.min(pct, 100) + '%';
+    });
+}
+
+if (pauseBtn && bgMusic2) {
     let isPlaying = true;
 
     pauseBtn.addEventListener('click', () => {
         if (isPlaying) {
+            bgMusic2.pause();
             pauseBtn.textContent = '▶';
             pauseBtn.title = 'Play';
         } else {
-            pauseBtn.textContent = '⏸';
+            bgMusic2.play().catch(() => {});
+            pauseBtn.textContent = '\u23F8';
             pauseBtn.title = 'Pause';
         }
         isPlaying = !isPlaying;
     });
-
-    // Progress bar animation
-    const progressFill = document.querySelector('.progress-fill');
-    let progress = 8;
-
-    setInterval(() => {
-        if (isPlaying && progressFill) {
-            progress += 0.5;
-            if (progress > 100) progress = 8;
-            progressFill.style.width = progress + '%';
-        }
-    }, 200);
 }
