@@ -3,6 +3,13 @@
     padding: 0;
     box-sizing: border-box;
 }
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
 :root {
     --bg-color: #050505;
     --card-bg: rgba(25, 25, 30, 0.85);
@@ -19,15 +26,24 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-primary);
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
     height: 100vh;
     overflow: hidden;
     position: relative;
 }
 .desktop-mockup {
-    width: 100vw;
+    width: 100%;
+    max-width: 100vw;
     height: 100vh;
     position: relative;
+}
+
+/* Mencegah elemen manapun melampaui layar (tidak bisa di-geser kanan-kiri/atas-bawah) */
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 .desktop-mockup.page-1 {
@@ -406,7 +422,8 @@ body {
 
 .profile-card {
     z-index: 50;
-    width: 420px;
+    width: 100%;
+    max-width: 420px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 24px;
@@ -753,5 +770,92 @@ body {
         width: 36px;
         height: 36px;
         font-size: 1.1rem;
+    }
+}
+
+/* Ponsel kecil: pastikan pas di layar dan tidak bisa di-geser */
+@media (max-width: 480px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+        overflow-y: hidden !important;
+        font-size: 14px;
+    }
+    .desktop-mockup {
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        overflow: hidden;
+    }
+    .glow-text {
+        font-size: 1.5rem !important;
+        letter-spacing: 3px !important;
+    }
+    .enter-content {
+        padding: 0 15px;
+    }
+    .profile-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 24px 18px !important;
+        margin: 0 12px;
+        border-radius: 20px;
+    }
+    .profile-name {
+        font-size: 1.5rem !important;
+        letter-spacing: 1px;
+    }
+    .profile-status, .profile-location {
+        font-size: 0.85rem !important;
+        padding: 0 10px;
+    }
+    .profile-avatar {
+        width: 110px !important;
+        height: 110px !important;
+    }
+    .music-player {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 14px 16px !important;
+        margin: 0 12px;
+        border-radius: 16px;
+    }
+    .album-thumb {
+        width: 44px !important;
+        height: 44px !important;
+    }
+    .song-title {
+        font-size: 0.85rem !important;
+    }
+    .social-icons {
+        gap: 12px !important;
+    }
+    .social-icon {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 1rem !important;
+    }
+    .audio-toggle {
+        top: 12px !important;
+        left: 12px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .audio-icon {
+        font-size: 16px !important;
+    }
+    .viewer-count {
+        bottom: 14px !important;
+        left: 14px !important;
+        font-size: 0.75rem !important;
+        padding: 6px 12px !important;
+    }
+    .activity-card {
+        padding: 12px 14px !important;
+        margin: 0 12px 24px;
+    }
+    .activity-name {
+        font-size: 0.85rem !important;
     }
 }
