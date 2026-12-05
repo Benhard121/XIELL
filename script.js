@@ -58,7 +58,7 @@ function createParticles(containerId, count = 60) {
 createParticles('particles-1', 50);
 createParticles('particles-2', 50);
 
-// Page 1: Enter to continue -> navigate to page2.html
+// Page 1: Enter to continue -> navigate to About Me/
 const enterText = document.getElementById('enter-text');
 if (enterText) {
     enterText.addEventListener('click', () => {
@@ -66,7 +66,7 @@ if (enterText) {
         enterText.textContent = 'ENTERING...';
 
         setTimeout(() => {
-            window.location.href = 'page2.html';
+            window.location.href = 'About Me/';
         }, 800);
     });
 }
